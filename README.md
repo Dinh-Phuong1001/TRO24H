@@ -22,7 +22,9 @@
 - **Kiến trúc:** Clean Architecture + MVVM (Model - View - ViewModel).
 - **Giao diện & UI/UX:** Material Design 3, ViewBinding, RecyclerView, Custom Dialogs.
 - **Xử lý bất đồng bộ & Mạng:** Kotlin Coroutines & StateFlow, Retrofit 2, OkHttp3 (HttpLoggingInterceptor).
-- **Tải ảnh & Bộ nhớ tạm:** Coil Image Loader.
+- **Tải ảnh & Bộ nhớ tạm:** Coil Image Loader, Room SQLite (Cache-First + `SeedRoomData` đồng bộ dữ liệu thật).
+- **Bản đồ & Định vị:** OpenStreetMap (`osmdroid 6.1.18`), GPS Location, tính khoảng cách Haversine quanh thiết bị & tọa độ các trường ĐH.
+- **Tìm kiếm thông minh:** Lọc đa tiêu chí & tìm kiếm từ khóa tiếng Việt có dấu / không dấu (`VietnameseTextUtils`).
 - **Quản lý phiên & Dữ liệu:** Android Jetpack DataStore / SharedPreferences (`UserSessionManager`).
 
 ### ⚙️ Backend Web API (.NET 8)
@@ -63,7 +65,7 @@ Dự án được phân rã công việc dựa trên **Ma trận trách nhiệm 
 - **🌊 Giai đoạn 2: Thiết kế hệ thống & Cơ sở dữ liệu (System & UI/UX Design)**
   - Thiết kế kiến trúc Clean Architecture + MVVM, thiết kế Schema CSDL 6 bảng MS SQL Server, đặc tả hợp đồng 15 RESTful API endpoints.
 - **🌊 Giai đoạn 3: Hiện thực hóa & Lập trình (Implementation / Coding)**
-  - Lập trình Backend Web API (.NET 8) và Ứng dụng Android Native (Kotlin): Splash, Auth, Home, Filter, Bảng dự toán chi phí trọ, Google Maps, Chat 1-1 cử chỉ vuốt thông minh.
+  - Lập trình Backend Web API (.NET 8) và Ứng dụng Android Native (Kotlin): Auth, Home, Bản đồ tương tác OpenStreetMap (`osmdroid`) định vị thiết bị & tọa độ các trường ĐH, Tìm kiếm từ khóa tiếng Việt không dấu, Bảng dự toán chi phí trọ, Chat 1-1 cử chỉ vuốt thông minh.
 - **🌊 Giai đoạn 4: Kiểm thử phần mềm (Testing & Verification)**
   - Kiểm thử 15 API qua Postman/Swagger, kiểm thử tích hợp trên thiết bị thật, kiểm thử xử lý ngoại lệ mất mạng và fix 100% bug.
 - **🌊 Giai đoạn 5: Triển khai Đám mây & Phát hành APKPure (Deployment & Release)**
@@ -79,13 +81,14 @@ Dự án được phân rã công việc dựa trên **Ma trận trách nhiệm 
 TRO24H/
 ├── app/                             # Mã nguồn ứng dụng Android (Kotlin)
 │   ├── src/main/java/com/unistay/android/
-│   │   ├── data/                    # Data Layer: Api, Model, Repository
-│   │   ├── di/                      # Dependency Injection / Factory
+│   │   ├── data/                    # Data Layer: Api, Room DAO, UniversityDataSource, SeedRoomData
+│   │   ├── di/                      # Dependency Injection (Hilt)
+│   │   ├── utils/                   # RoomLocationHelper, VietnameseTextUtils
 │   │   └── presentation/            # UI Layer: Activities, Adapters, ViewModels
 │   │       ├── auth/                # Màn hình Đăng nhập / Đăng ký
-│   │       ├── home/                # Trang chủ & Danh sách phòng
-│   │       ├── detail/              # Chi tiết phòng trọ
-│   │       ├── search/              # Tìm kiếm & Bộ lọc
+│   │       ├── home/                # Trang chủ, Danh sách phòng & Chi tiết phòng
+│   │       ├── search/              # Bản đồ tương tác (osmdroid) & Bộ lọc tìm kiếm từ khóa
+│   │       ├── map/                 # UniversityMapActivity (Bản đồ tọa độ trường học)
 │   │       ├── chat/                # Danh sách đoạn chat & Nhắn tin 1-1
 │   │       └── profile/             # Thông tin cá nhân & Quản lý
 │   └── src/main/res/                # Layout XML, Drawables, Values

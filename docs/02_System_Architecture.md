@@ -31,23 +31,29 @@ com.unistay.android
 │   └── DatabaseModule.kt           # Cung cấp Room Database cục bộ
 │
 ├── domain/                         # Tầng Nghiệp vụ cốt lõi (Domain Layer)
-│   ├── model/                      # Các thực thể nghiệp vụ (User, Room, ChatSession, Message, SavedRoom, ViewHistory)
-│   └── repository/                 # Giao diện trừu tượng hóa truy xuất dữ liệu (UserRepository, RoomRepository)
+│   ├── model/                      # Các thực thể nghiệp vụ (User, Room, University, ChatSession, Message, SavedRoom, ViewHistory)
+│   └── repository/                 # Truy xuất dữ liệu Cache-First & API (UserRepository, RoomRepository)
 │
 ├── data/                           # Tầng Dữ liệu (Data Layer)
 │   ├── remote/                     # Tương tác với Web API Backend
 │   │   ├── api/                    # Retrofit Api Service (UniStayApi)
-│   │   └── RetrofitClient.kt       # Cấu hình Base URL (http://tro24h.runasp.net/)
-│   ├── local/                      # Lưu trữ cục bộ trên thiết bị
-│   │   ├── dao/                    # Data Access Objects (UserDao, RoomDao, ChatDao)
-│   │   ├── datastore/              # Quản lý phiên đăng nhập (UserSessionManager)
-│   │   └── AppDatabase.kt          # Database Room cục bộ
-│   └── repository/                 # Triển khai thực tế các Repository Interfaces
+│   │   └── RetrofitClient.kt       # Cấu hình Base URL (http://tro24h.runasp.net/) & Timeout
+│   └── local/                      # Lưu trữ cục bộ & Dữ liệu địa điểm
+│       ├── dao/                    # Data Access Objects (UserDao, RoomDao, ChatDao)
+│       ├── datastore/              # Quản lý phiên đăng nhập (UserSessionManager)
+│       ├── AppDatabase.kt          # Database Room cục bộ (version 8)
+│       ├── UniversityDataSource.kt # Tọa độ GPS các trường ĐH & công thức Haversine
+│       └── SeedRoomData.kt         # Dữ liệu phòng trọ thật dự phòng khi ngoại tuyến
+│
+├── utils/                          # Tiện ích dùng chung
+│   ├── RoomLocationHelper.kt       # Ánh xạ tọa độ GPS cho phòng trọ
+│   └── VietnameseTextUtils.kt      # Chuẩn hóa tìm kiếm tiếng Việt có dấu / không dấu
 │
 └── presentation/                   # Tầng Giao diện & Trạng thái người dùng (UI Layer)
     ├── auth/                       # Đăng nhập (LoginActivity), Đăng ký (RegisterActivity), Điều khoản (TermsActivity)
     ├── home/                       # Trang chủ (HomeFragment), Danh sách phòng (RoomAdapter), Chi tiết phòng (RoomDetailActivity)
-    ├── search/                     # Màn hình tìm kiếm (SearchFragment), Kết quả tìm kiếm (SearchResultActivity)
+    ├── search/                     # Bản đồ tương tác GPS + Bộ lọc từ khóa (SearchFragment), Kết quả (SearchResultActivity)
+    ├── map/                        # Màn hình bản đồ tọa độ trường (UniversityMapActivity)
     ├── create/                     # Đăng tin phòng trọ cho Chủ trọ (CreateRoomFragment)
     ├── chat/                       # Danh sách tin nhắn (ChatListFragment), Nhắn tin 1-1 (ChatActivity, ChatMessageAdapter)
     ├── profile/                    # Trang cá nhân (ProfileFragment), Sửa hồ sơ (EditProfileActivity), Cài đặt (SettingsActivity)
@@ -77,6 +83,8 @@ Mã nguồn máy chủ `UniStay.Api` được tổ chức tinh gọn và bảo m
 | **Ngôn ngữ Mobile** | Kotlin (1.9+) | Phát triển ứng dụng Android Native hiện đại, an toàn bộ nhớ. |
 | **Kiến trúc UI** | MVVM + StateFlow | Quản lý trạng thái UI trực quan, phản ứng nhanh với dữ liệu bất đồng bộ. |
 | **Giao tiếp mạng** | Retrofit 2 + OkHttp 3 | Gửi nhận dữ liệu JSON với Backend qua giao thức HTTP/HTTPS. |
+| **Bản đồ & Định vị** | OpenStreetMap (`osmdroid`) + GPS | Hiển thị vị trí thiết bị, tọa độ trường ĐH, vòng bán kính và các ghim phòng trọ xung quanh. |
+| **Lưu trữ cục bộ** | Room SQLite (Cache-First) | Lưu cache phòng trọ offline, đảm bảo hiển thị tức thì trên mọi thiết bị. |
 | **Tải & Cache ảnh** | Coil Image Loader | Tải ảnh phòng trọ và avatar mượt mà với cơ chế cache tự động. |
 | **Lưu phiên làm việc** | Jetpack DataStore | Lưu trữ an toàn UserId, Email, FullName và Role của người dùng. |
 | **Backend Framework**| ASP.NET Core 8.0 Web API | Xử lý yêu cầu với hiệu năng cao, độ trễ thấp. |

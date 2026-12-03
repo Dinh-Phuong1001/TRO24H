@@ -44,7 +44,7 @@ Hệ thống phân chia quyền hạn rõ ràng thành 3 nhóm đối tượng:
 | Mã US | Tên tính năng | User Story | Mô tả hành động (Use Case) |
 |---|---|---|---|
 | **STU-01** | Trang chủ & Khám phá | Là sinh viên, tôi muốn xem các phòng trọ mới nhất và phòng nổi bật gần trường đại học. | Xem danh sách phòng (Home Feed), hiển thị ảnh bìa, giá thuê (VNĐ/tháng), địa chỉ, khoảng cách. |
-| **STU-02** | Tìm kiếm & Bộ lọc động | Là sinh viên, tôi muốn tìm phòng theo tên trường, khoảng giá hoặc tiện ích cụ thể. | Nhập từ khóa tìm kiếm; Áp dụng bộ lọc (Trường ĐH, Mức giá từ - đến, tiện ích điều hòa, wifi, nóng lạnh...). |
+| **STU-02** | Bản đồ & Tìm kiếm từ khóa thông minh | Là sinh viên, tôi muốn mở bản đồ thấy ngay vị trí của mình cùng các trường và phòng trọ xung quanh, đồng thời tìm kiếm bằng từ khóa có dấu/không dấu. | Tab Tìm phòng mở Bản đồ OpenStreetMap định vị thiết bị, hiển thị các trường ĐH và phòng trọ trong bán kính (1km-5km); chạm thanh `Tìm kiếm...` để lọc theo từ khóa không dấu, trường, quận, giá, tiện ích. |
 | **STU-03** | Xem chi tiết phòng | Là sinh viên, tôi muốn xem đầy đủ thông tin phòng trọ trước khi quyết định liên hệ. | Xem danh sách ảnh phòng, mô tả chi tiết, tiện nghi, thông tin chủ trọ. Các nút hành động: Gọi điện, Nhắn tin, Lưu phòng. |
 | **STU-04** | Quản lý phòng đã lưu | Là sinh viên, tôi muốn lưu lại các phòng ưng ý để so sánh. | Bấm nút Yêu thích (Bookmark); xem lại toàn bộ phòng đã lưu trong mục `SavedRoomsActivity`. |
 | **STU-05** | Lịch sử xem phòng | Là sinh viên, tôi muốn xem lại các phòng mình vừa ghé xem gần đây. | Hệ thống tự động ghi nhận khi vào xem chi tiết; sinh viên có thể xem lại tại `ViewHistoryActivity`. |
@@ -67,7 +67,7 @@ Hệ thống phân chia quyền hạn rõ ràng thành 3 nhóm đối tượng:
 
 - **Dành cho Sinh viên:**
   1. 🏠 **Trang chủ (Home):** Danh sách phòng mới, thanh tìm kiếm nhanh, danh mục phòng theo trường.
-  2. 🔍 **Tìm kiếm (Search):** Tìm kiếm chuyên sâu theo từ khóa và bộ lọc đa tiêu chí.
+  2. 🔍 **Tìm phòng (Bản đồ & Tìm kiếm):** Bản đồ tương tác hiển thị vị trí thiết bị, các trường ĐH và phòng trọ quanh bán kính kèm thanh tìm kiếm từ khóa và bộ lọc đa tiêu chí.
   3. 💬 **Tin nhắn (Messages):** Danh sách các cuộc trò chuyện đang có với chủ trọ (kèm huy hiệu tin chưa đọc).
   4. 👤 **Cá nhân (Profile):** Thông tin tài khoản, Phòng đã lưu, Lịch sử xem phòng, Đổi mật khẩu, Đăng xuất.
 
