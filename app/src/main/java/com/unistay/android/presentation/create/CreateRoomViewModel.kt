@@ -72,9 +72,11 @@ class CreateRoomViewModel @Inject constructor(
                 ownerId = userId
             )
 
+            val roomWithCoordinates = com.unistay.android.utils.RoomLocationHelper.ensureRoomCoordinates(newRoom)
+
             // 4. Gọi API để đăng phòng lên Server
             try {
-                repository.createRoom(newRoom)
+                repository.createRoom(roomWithCoordinates)
                 onSuccess()
             } catch (e: retrofit2.HttpException) {
                 val errorBody = e.response()?.errorBody()?.string()

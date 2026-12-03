@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+  <!-- Marker pin shape -->
+  <path
+      android:fillColor="#EF4444"
+      android:pathData="M20,2C11.72,2 5,8.72 5,17c0,11.25 15,21 15,21s15,-9.75 15,-21C35,8.72 28.28,2 20,2z"/>
+  <!-- Inner White Circle -->
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M20,8a9,9 0 1,0 0,18a9,9 0 1,0 0,-18z"/>
+  <!-- Home roof and body -->
+  <path
+      android:fillColor="#EF4444"
+      android:pathData="M20,11L14,16H16V22H19V18H21V22H24V16H26L20,11z"/>
+</vector>

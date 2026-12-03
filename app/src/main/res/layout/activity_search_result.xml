@@ -97,11 +97,32 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:paddingHorizontal="20dp"
+                    android:paddingHorizontal="16dp"
                     android:text="Mới nhất"
                     android:textColor="#334155"
                     android:textSize="14sp"
                     android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- NÚT MỞ BẢN ĐỒ -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnOpenMapResult"
+                android:layout_width="48dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="🗺️"
+                    android:textSize="18sp" />
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

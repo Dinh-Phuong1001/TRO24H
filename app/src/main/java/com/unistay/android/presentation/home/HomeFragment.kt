@@ -48,6 +48,7 @@ class HomeFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.rooms.collect { roomList ->
                 roomAdapter.updateData(roomList)
+                binding.rvRooms.requestLayout()
             }
         }
     }

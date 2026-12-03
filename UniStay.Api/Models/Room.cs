@@ -24,5 +24,11 @@ namespace UniStay.Api.Models
 
         [System.ComponentModel.DataAnnotations.Schema.NotMapped]
         public string? OwnerName { get; set; }
+
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public double? Latitude { get; set; }
+
+        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+        public double? Longitude { get; set; }
     }
 }

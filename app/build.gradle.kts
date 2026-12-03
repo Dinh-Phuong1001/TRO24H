@@ -98,4 +98,7 @@ dependencies {
     kapt("androidx.room:room-compiler:$room_version")
     // Jetpack Preferences DataStor
     implementation("androidx.datastore:datastore-preferences:1.0.0")
+
+    // OpenStreetMap (osmdroid) for Interactive University & Room Map
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
 }

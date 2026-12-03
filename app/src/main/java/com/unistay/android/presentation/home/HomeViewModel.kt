@@ -24,12 +24,21 @@ class HomeViewModel @Inject constructor(
 
     fun loadRooms(university: String) {
         viewModelScope.launch {
+            // 1. Hiển thị ngay dữ liệu cache/seed để không bị màn hình trắng khi mạng chậm
+            val cached = repository.getCachedRoomsByUniversity(university)
+            if (cached.isNotEmpty()) {
+                _rooms.value = cached
+            }
+
+            // 2. Đồng bộ dữ liệu mới nhất từ Server API
             val result = if (university == "ALL") {
                 repository.getAllRooms()
             } else {
                 repository.getRoomsByUniversity(university)
             }
-            _rooms.value = result
+            if (result.isNotEmpty()) {
+                _rooms.value = result
+            }
         }
     }
 }

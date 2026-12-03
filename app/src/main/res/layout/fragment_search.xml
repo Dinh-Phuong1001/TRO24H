@@ -2,25 +2,248 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F8FAFC">
 
+    <!-- 1. BẢN ĐỒ TOÀN MÀN HÌNH -->
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 2. CỤM TÌM KIẾM & BỘ LỌC BÁN KÍNH (NỔI PHÍA TRÊN) -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="36dp">
+
+        <!-- THANH TÌM KIẾM NỔI - BẤM VÀO ĐỂ MỞ BỘ LỌC TÌM PHÒNG -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardSearchBarTop"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="26dp"
+            app:cardElevation="6dp"
+            app:strokeColor="#CBD5E1"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔍"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/tvSearchPlaceholder"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Tìm kiếm..."
+                    android:textColor="#64748B"
+                    android:textSize="13.5sp"
+                    android:textStyle="normal" />
+
+                <!-- Nút Lọc nổi bật -->
+                <LinearLayout
+                    android:id="@+id/btnOpenFilterForm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_search_bar"
+                    android:backgroundTint="#EFF6FF"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Bộ lọc ⚡"
+                        android:textColor="#2563EB"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- HORIZONTAL RADIUS CHIPS -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipGroupRadius"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRadius1km"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bán kính 1 km"
+                    android:textColor="#1E293B"
+                    android:textSize="12sp"
+                    app:chipBackgroundColor="@color/white"
+                    app:chipStrokeColor="#CBD5E1"
+                    app:chipStrokeWidth="1dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRadius2km"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Bán kính 2 km"
+                    android:textColor="#1E293B"
+                    android:textSize="12sp"
+                    app:chipBackgroundColor="@color/white"
+                    app:chipStrokeColor="#CBD5E1"
+                    app:chipStrokeWidth="1dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRadius3km"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bán kính 3 km"
+                    android:textColor="#1E293B"
+                    android:textSize="12sp"
+                    app:chipBackgroundColor="@color/white"
+                    app:chipStrokeColor="#CBD5E1"
+                    app:chipStrokeWidth="1dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRadius5km"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Bán kính 5 km"
+                    android:textColor="#1E293B"
+                    android:textSize="12sp"
+                    app:chipBackgroundColor="@color/white"
+                    app:chipStrokeColor="#CBD5E1"
+                    app:chipStrokeWidth="1dp" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRadiusAll"
+                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tất cả trọ"
+                    android:textColor="#1E293B"
+                    android:textSize="12sp"
+                    app:chipBackgroundColor="@color/white"
+                    app:chipStrokeColor="#CBD5E1"
+                    app:chipStrokeWidth="1dp" />
+
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <!-- BADGE THÔNG BÁO SỐ LƯỢNG TRỌ TÌM THẤY -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardResultBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            app:cardBackgroundColor="#2563EB"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
+
+            <TextView
+                android:id="@+id/tvResultBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:text="📍 Đang tìm trọ quanh trường..."
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+    <!-- 3. NÚT ĐIỀU HƯỚNG BÊN PHẢI (CĂN LẠI VỊ TRÍ TRƯỜNG & GPS) -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="16dp"
         android:orientation="vertical">
 
-        <!-- 1. TOP HEADER HIỆN ĐẠI SANG TRỌNG -->
+        <!-- Nút về tâm trường -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnRecenterUniversity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="Tâm trường học"
+            app:backgroundTint="#FFFFFF"
+            app:elevation="4dp"
+            app:fabCustomSize="46dp"
+            app:srcCompat="@drawable/ic_school_marker"
+            app:tint="#2563EB" />
+
+        <!-- Nút vị trí của tôi -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btnMyLocation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:contentDescription="Vị trí của tôi"
+            app:backgroundTint="#FFFFFF"
+            app:elevation="4dp"
+            app:fabCustomSize="46dp"
+            app:srcCompat="@drawable/ic_my_location"
+            app:tint="#1E293B" />
+
+    </LinearLayout>
+
+    <!-- 4. THẺ XEM TRƯỚC PHÒNG TRỌ KHI CHẠM VÀO MARKER (NỔI DƯỚI ĐÁY) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/layoutRoomPreview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginBottom="72dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="10dp"
+        app:strokeColor="#E2E8F0"
+        app:strokeWidth="1dp"
+        tools:visibility="visible">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#FFFFFF"
-            android:elevation="2dp"
             android:orientation="vertical"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp">
+            android:padding="14dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -29,15 +252,13 @@
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:id="@+id/btnBack"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
+                    android:id="@+id/ivPreviewRoom"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
                     android:background="@drawable/bg_search_bar"
-                    android:backgroundTint="#F1F5F9"
-                    android:contentDescription="Back"
-                    android:padding="9dp"
-                    android:src="@drawable/ic_back_custom"
-                    app:tint="#1E293B" />
+                    android:clipToOutline="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_search_bar" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -46,540 +267,396 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Lọc Tìm Phòng Trọ ⚡"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvPreviewPrice"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="2.800.000 đ/tháng"
+                            android:textColor="#DC2626"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:id="@+id/btnClosePreview"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:padding="5dp"
+                            android:src="@android:drawable/ic_menu_close_clear_cancel"
+                            app:tint="#94A3B8" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvPreviewTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Phòng trọ ban công thoáng mát"
                         android:textColor="#0F172A"
-                        android:textSize="17sp"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvPreviewAddress"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Tìm kiếm nhanh chuẩn gu sinh viên"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Số 15 ngõ 102 Chùa Láng, Đống Đa"
                         android:textColor="#64748B"
                         android:textSize="12sp" />
-                </LinearLayout>
 
-                <!-- Nút Đặt lại bo tròn phong cách Pill -->
-                <TextView
-                    android:id="@+id/tvResetFilter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_search_bar"
-                    android:backgroundTint="#EFF6FF"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="7dp"
-                    android:text="🔄 Đặt lại"
-                    android:textColor="#2563EB"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvPreviewDistance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_search_bar"
+                        android:backgroundTint="#EFF6FF"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp"
+                        android:text="📍 Cách ĐH Ngoại Thương: 450m"
+                        android:textColor="#2563EB"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- THANH THU GỌN BỘ LỌC -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnViewRoomDetail"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#2563EB"
+                android:text="Xem Chi Tiết Phòng Này ➔"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="13.5sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 5. GIAO DIỆN BỘ LỌC TÌM PHÒNG (TRƯỢT LÊN KHI BẤM VÀO THANH TÌM KIẾM) -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/layoutFilterOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="16dp"
+            app:strokeWidth="0dp">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:maxHeight="580dp"
+                android:orientation="vertical">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnToggleFilter"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="34dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:paddingHorizontal="12dp"
-                    android:text="⏏ Thu gọn bộ lọc"
-                    android:textColor="#0284C7"
-                    android:textSize="11.5sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="17dp"
-                    app:strokeColor="#BAE6FD" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:id="@+id/tvRoomCount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="#64748B"
-                    android:textSize="12.5sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- 2. VÙNG CUỘN CHỨA NỘI DUNG BỘ LỌC (DẠNG CARDS) -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
-
-            <androidx.core.widget.NestedScrollView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:fillViewport="true">
-
+                <!-- Header Bộ lọc -->
                 <LinearLayout
-                    android:id="@+id/layoutFilterForm"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:paddingHorizontal="16dp"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="90dp">
+                    android:background="#F8FAFC"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="14dp">
 
-                    <!-- CARD 1: KHU VỰC & TRƯỜNG ĐẠI HỌC -->
-                    <com.google.android.material.card.MaterialCardView
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="🔍 Tìm Kiếm &amp; Bộ Lọc Phòng Trọ"
+                        android:textColor="#0F172A"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvResetFilter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_search_bar"
+                        android:backgroundTint="#EFF6FF"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="5dp"
+                        android:text="🔄 Đặt lại"
+                        android:textColor="#2563EB"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/btnCloseFilterOverlay"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="8dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="6dp"
+                        android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        app:tint="#64748B" />
+                </LinearLayout>
+
+                <androidx.core.widget.NestedScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="10dp">
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:cardBackgroundColor="#FFFFFF"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="1dp"
-                        app:strokeColor="#E2E8F0"
-                        app:strokeWidth="1dp">
+                        android:orientation="vertical">
 
-                        <LinearLayout
+                        <!-- Từ khóa -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="16dp">
+                            android:hint="Từ khóa (tên đường, ngõ, tên trọ...)"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusTopStart="12dp">
 
-                            <LinearLayout
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edtKeywordFilter"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
+                                android:imeOptions="actionSearch"
+                                android:inputType="text"
+                                android:maxLines="1"
+                                android:textSize="13.5sp" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="📍 Khu Vực &amp; Trường Học"
-                                    android:textColor="#0F172A"
-                                    android:textSize="14.5sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-
-                            <!-- Tỉnh / Thành phố -->
-                            <com.google.android.material.textfield.TextInputLayout
-                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp"
-                                android:hint="Tỉnh / Thành phố"
-                                app:boxCornerRadiusBottomEnd="12dp"
-                                app:boxCornerRadiusBottomStart="12dp"
-                                app:boxCornerRadiusTopEnd="12dp"
-                                app:boxCornerRadiusTopStart="12dp"
-                                app:boxStrokeColor="#2563EB"
-                                app:startIconDrawable="@android:drawable/ic_dialog_map">
-
-                                <AutoCompleteTextView
-                                    android:id="@+id/actvCity"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:inputType="none"
-                                    android:text="Hà Nội"
-                                    android:textColor="#0F172A"
-                                    android:textSize="13.5sp" />
-                            </com.google.android.material.textfield.TextInputLayout>
-
-                            <!-- Trường đại học -->
-                            <com.google.android.material.textfield.TextInputLayout
-                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:hint="Trường Đại Học Mục Tiêu"
-                                app:boxCornerRadiusBottomEnd="12dp"
-                                app:boxCornerRadiusBottomStart="12dp"
-                                app:boxCornerRadiusTopEnd="12dp"
-                                app:boxCornerRadiusTopStart="12dp"
-                                app:boxStrokeColor="#2563EB">
-
-                                <AutoCompleteTextView
-                                    android:id="@+id/actvUniversity"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:inputType="none"
-                                    android:text="Tất cả các trường quanh Hà Nội"
-                                    android:textColor="#0F172A"
-                                    android:textSize="13.5sp" />
-                            </com.google.android.material.textfield.TextInputLayout>
-
-                            <!-- Quận / huyện -->
-                            <com.google.android.material.textfield.TextInputLayout
-                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:hint="Quận / Huyện"
-                                app:boxCornerRadiusBottomEnd="12dp"
-                                app:boxCornerRadiusBottomStart="12dp"
-                                app:boxCornerRadiusTopEnd="12dp"
-                                app:boxCornerRadiusTopStart="12dp"
-                                app:boxStrokeColor="#2563EB">
-
-                                <AutoCompleteTextView
-                                    android:id="@+id/actvDistrict"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:inputType="none"
-                                    android:text="Tất cả quận/huyện"
-                                    android:textColor="#0F172A"
-                                    android:textSize="13.5sp" />
-                            </com.google.android.material.textfield.TextInputLayout>
-
-                            <!-- Loại phòng -->
-                            <com.google.android.material.textfield.TextInputLayout
-                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:hint="Loại hình phòng trọ"
-                                app:boxCornerRadiusBottomEnd="12dp"
-                                app:boxCornerRadiusBottomStart="12dp"
-                                app:boxCornerRadiusTopEnd="12dp"
-                                app:boxCornerRadiusTopStart="12dp"
-                                app:boxStrokeColor="#2563EB">
-
-                                <AutoCompleteTextView
-                                    android:id="@+id/actvRoomType"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:inputType="none"
-                                    android:text="Chọn loại phòng"
-                                    android:textColor="#0F172A"
-                                    android:textSize="13.5sp" />
-                            </com.google.android.material.textfield.TextInputLayout>
-
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <!-- CARD 2: MỨC GIÁ THUÊ / THÁNG -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        app:cardBackgroundColor="#FFFFFF"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="1dp"
-                        app:strokeColor="#E2E8F0"
-                        app:strokeWidth="1dp">
-
-                        <LinearLayout
+                        <!-- Trường Đại Học -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="16dp">
+                            android:layout_marginTop="10dp"
+                            android:hint="🎓 Trường Đại Học Mục Tiêu"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusTopStart="12dp">
 
-                            <LinearLayout
+                            <AutoCompleteTextView
+                                android:id="@+id/actvUniversityFilter"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
+                                android:hint="Chọn trường đại học..."
+                                android:inputType="none"
+                                android:textSize="13.5sp" />
+                        </com.google.android.material.textfield.TextInputLayout>
 
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:text="💰 Khoảng Giá Thuê (VNĐ)"
-                                    android:textColor="#0F172A"
-                                    android:textSize="14.5sp"
-                                    android:textStyle="bold" />
+                        <!-- Quận / Huyện -->
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="📍 Quận / Huyện"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusTopStart="12dp">
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Chọn 1 mức"
-                                    android:textColor="#64748B"
-                                    android:textSize="11.5sp" />
-                            </LinearLayout>
+                            <AutoCompleteTextView
+                                android:id="@+id/actvDistrictFilter"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none"
+                                android:text="Tất cả quận/huyện"
+                                android:textSize="13.5sp" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <!-- Khoảng giá -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:text="💰 Khoảng giá thuê / tháng"
+                            android:textColor="#0F172A"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
+
+                        <HorizontalScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:overScrollMode="never"
+                            android:scrollbars="none">
 
                             <com.google.android.material.chip.ChipGroup
                                 android:id="@+id/chipGroupPrice"
-                                android:layout_width="match_parent"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
                                 app:singleSelection="true">
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chipPriceAll"
+                                    style="@style/Widget.MaterialComponents.Chip.Choice"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checked="true"
+                                    android:text="Tất cả giá" />
 
                                 <com.google.android.material.chip.Chip
                                     android:id="@+id/chipPriceUnder2"
                                     style="@style/Widget.MaterialComponents.Chip.Choice"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="&lt;= 2 triệu"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                                    android:text="Dưới 2 triệu" />
 
                                 <com.google.android.material.chip.Chip
                                     android:id="@+id/chipPrice2to3"
                                     style="@style/Widget.MaterialComponents.Chip.Choice"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="2 - 3 triệu"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                                    android:text="2 - 3 triệu" />
 
                                 <com.google.android.material.chip.Chip
                                     android:id="@+id/chipPrice3to4"
                                     style="@style/Widget.MaterialComponents.Chip.Choice"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="3 - 4 triệu"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                                    android:text="3 - 4 triệu" />
 
                                 <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipPrice4to5"
+                                    android:id="@+id/chipPrice4to6"
                                     style="@style/Widget.MaterialComponents.Chip.Choice"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="4 - 5 triệu"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                                    android:text="4 - 6 triệu" />
 
                                 <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipPrice5to6"
+                                    android:id="@+id/chipPriceAbove6"
                                     style="@style/Widget.MaterialComponents.Chip.Choice"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="5 - 6 triệu"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
-
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipPrice6to8"
-                                    style="@style/Widget.MaterialComponents.Chip.Choice"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="6 - 8 triệu"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                                    android:text="Trên 6 triệu" />
                             </com.google.android.material.chip.ChipGroup>
+                        </HorizontalScrollView>
 
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
+                        <!-- Tiện ích -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="✨ Tiện ích mong muốn"
+                            android:textColor="#0F172A"
+                            android:textSize="13.5sp"
+                            android:textStyle="bold" />
 
-                    <!-- CARD 3: TIỆN ÍCH PHÒNG TRỌ -->
-                    <com.google.android.material.card.MaterialCardView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
-                        app:cardBackgroundColor="#FFFFFF"
-                        app:cardCornerRadius="16dp"
-                        app:cardElevation="1dp"
-                        app:strokeColor="#E2E8F0"
-                        app:strokeWidth="1dp">
-
-                        <LinearLayout
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/chipGroupAmenities"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="16dp">
+                            android:layout_marginTop="6dp">
 
-                            <LinearLayout
-                                android:layout_width="match_parent"
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipAc"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
+                                android:text="Điều hòa" />
 
-                                <TextView
-                                    android:layout_width="0dp"
-                                    android:layout_height="wrap_content"
-                                    android:layout_weight="1"
-                                    android:text="✨ Tiện Ích Phòng Trọ"
-                                    android:textColor="#0F172A"
-                                    android:textSize="14.5sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="Chọn nhiều"
-                                    android:textColor="#2563EB"
-                                    android:textSize="11.5sp"
-                                    android:textStyle="bold" />
-                            </LinearLayout>
-
-                            <com.google.android.material.chip.ChipGroup
-                                android:id="@+id/chipGroupAmenities"
-                                android:layout_width="match_parent"
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipHeater"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                app:singleSelection="false">
+                                android:text="Nóng lạnh" />
 
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipAc"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Có điều hòa"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipWm"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Máy giặt" />
 
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipHotWater"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Nóng lạnh"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipFridge"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tủ lạnh" />
 
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipWashing"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Máy giặt"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipBalcony"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Ban công" />
 
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipMezzanine"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Có gác xép"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipKitchen"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Bếp riêng" />
 
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipBalcony"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Có ban công"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipFreeTime"
+                                style="@style/Widget.MaterialComponents.Chip.Filter"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Giờ tự do" />
+                        </com.google.android.material.chip.ChipGroup>
 
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipFridge"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Tủ lạnh"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
+                    </LinearLayout>
+                </androidx.core.widget.NestedScrollView>
 
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipElevator"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Thang máy"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
-
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipFreeHours"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Giờ tự do"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
-
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipNoOwner"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Không chung chủ"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
-
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipSecurity"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Bảo vệ 24/7"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
-
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipParking"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Chỗ để xe"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
-
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipEvCharging"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Nhận xe điện"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
-
-                                <com.google.android.material.chip.Chip
-                                    android:id="@+id/chipPet"
-                                    style="@style/Widget.MaterialComponents.Chip.Filter"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:checkable="true"
-                                    android:text="Nuôi thú cưng"
-                                    android:textSize="12sp"
-                                    app:chipCornerRadius="10dp" />
-                            </com.google.android.material.chip.ChipGroup>
-
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                </LinearLayout>
-            </androidx.core.widget.NestedScrollView>
-
-            <!-- 3. THANH FLOATING ACTION NẰM CỐ ĐỊNH Ở ĐÁY MÀN HÌNH -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
-                android:background="#FFFFFF"
-                android:elevation="12dp"
-                android:paddingHorizontal="16dp"
-                android:paddingTop="10dp"
-                android:paddingBottom="14dp">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnApply"
+                <!-- Footer Nút Áp dụng -->
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:backgroundTint="#2563EB"
-                    android:text="🔍 Tìm Kiếm Phòng Ngay"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14.5sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="14dp"
-                    app:elevation="4dp" />
+                    android:layout_height="wrap_content"
+                    android:background="#FFFFFF"
+                    android:elevation="8dp"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="12dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnApplyFilter"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:backgroundTint="#2563EB"
+                        android:text="🚀 Áp Dụng Lọc Lên Bản Đồ"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="14dp" />
+                </LinearLayout>
+
             </LinearLayout>
-
-        </FrameLayout>
-
-    </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

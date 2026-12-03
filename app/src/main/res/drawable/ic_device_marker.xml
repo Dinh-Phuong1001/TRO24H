@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <!-- Outer translucent halo -->
+    <path
+        android:fillColor="#332563EB"
+        android:pathData="M16,2a14,14 0 1,0 0,28a14,14 0 1,0 0,-28z" />
+    <!-- White border -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,7a9,9 0 1,0 0,18a9,9 0 1,0 0,-18z" />
+    <!-- Blue center dot -->
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M16,9.5a6.5,6.5 0 1,0 0,13a6.5,6.5 0 1,0 0,-13z" />
+</vector>

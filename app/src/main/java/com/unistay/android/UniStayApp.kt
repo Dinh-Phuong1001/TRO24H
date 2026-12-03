@@ -15,6 +15,13 @@ import javax.net.ssl.X509TrustManager
 class UniStayApp : Application(), ImageLoaderFactory {
     override fun onCreate() {
         super.onCreate()
+        // Cấu hình Osmdroid OpenStreetMap
+        val config = org.osmdroid.config.Configuration.getInstance()
+        config.load(this, getSharedPreferences("osmdroid_prefs", MODE_PRIVATE))
+        config.userAgentValue = "TRO24H_App/1.0 (Android; Student Rental)"
+        val basePath = getExternalFilesDir(null) ?: filesDir
+        config.osmdroidBasePath = basePath
+        config.osmdroidTileCache = java.io.File(basePath, "osmdroid/tiles")
     }
 
     override fun newImageLoader(): ImageLoader {

@@ -10,16 +10,55 @@ class RoomRepository @Inject constructor(
     private val dao: RoomDao
 ) {
     // ==========================================
-    // PHẦN 1: DỮ LIỆU ONLINE (GỌI TỪ SERVER API)
+    // PHẦN 1: DỮ LIỆU ONLINE & CACHE OFFLINE THÔNG MINH
     // ==========================================
 
+    suspend fun getCachedOrSeedRooms(): List<Room> {
+        return fetchLocalOrSeed()
+    }
+
+    suspend fun getCachedRoomsByUniversity(university: String): List<Room> {
+        val all = fetchLocalOrSeed()
+        if (university == "ALL" || university.isBlank() || university.startsWith("Tất cả")) {
+            return all
+        }
+        val filtered = all.filter {
+            val target = it.targetUniversity ?: ""
+            target.contains(university, ignoreCase = true) ||
+                university.contains(target, ignoreCase = true)
+        }
+        return if (filtered.isNotEmpty()) filtered else all
+    }
+
     suspend fun getAllRooms(): List<Room> {
-        return try {
-            // Thay vì dao.getAllRooms(), ta gọi thẳng lên Web C#
-            RetrofitClient.instance.getRooms()
+        val roomsWithCoords: List<Room> = try {
+            val remoteRooms = RetrofitClient.instance.getRooms()
+            if (remoteRooms.isNotEmpty()) {
+                val withCoords = com.unistay.android.utils.RoomLocationHelper.ensureRoomListCoordinates(remoteRooms)
+                try { dao.insertRooms(withCoords) } catch (e: Exception) { Log.e("RoomRepository", "Lỗi lưu cache: ${e.message}") }
+                withCoords
+            } else {
+                fetchLocalOrSeed()
+            }
         } catch (e: Exception) {
-            Log.e("RoomRepository", "Lỗi lấy danh sách phòng: ${e.message}")
-            emptyList() // Nếu rớt mạng hoặc Server tắt, trả về danh sách rỗng để không bị văng App
+            Log.e("RoomRepository", "Lỗi lấy danh sách phòng từ API, chuyển sang cache: ${e.message}")
+            fetchLocalOrSeed()
+        }
+        return roomsWithCoords
+    }
+
+    private suspend fun fetchLocalOrSeed(): List<Room> {
+        return try {
+            val localRooms = dao.getAllRooms()
+            if (localRooms.isNotEmpty()) {
+                com.unistay.android.utils.RoomLocationHelper.ensureRoomListCoordinates(localRooms)
+            } else {
+                val seeds = com.unistay.android.data.local.SeedRoomData.getRooms()
+                try { dao.insertRooms(seeds) } catch (_: Exception) {}
+                seeds
+            }
+        } catch (e: Exception) {
+            com.unistay.android.data.local.SeedRoomData.getRooms()
         }
     }
 
@@ -33,12 +72,16 @@ class RoomRepository @Inject constructor(
     }
 
     suspend fun getRoomsByUniversity(university: String): List<Room> {
-        return try {
-            RetrofitClient.instance.getRooms(university)
-        } catch (e: Exception) {
-            Log.e("RoomRepository", "Lỗi lọc phòng theo trường: ${e.message}")
-            emptyList()
+        if (university == "ALL" || university.isBlank() || university.startsWith("Tất cả")) {
+            return getAllRooms()
         }
+        val all = getAllRooms()
+        val filtered = all.filter {
+            val target = it.targetUniversity ?: ""
+            target.contains(university, ignoreCase = true) ||
+            university.contains(target, ignoreCase = true)
+        }
+        return if (filtered.isNotEmpty()) filtered else all
     }
 
     // Thêm hàm này để gọi API Đăng phòng mới

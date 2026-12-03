@@ -21,7 +21,7 @@ import com.unistay.android.domain.model.model.ViewHistory
         ChatSession::class,
         Message::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

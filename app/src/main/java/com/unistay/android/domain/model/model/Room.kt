@@ -23,5 +23,7 @@ data class Room(
     val roomType: String? = "Phòng trọ khép kín",
     @com.google.gson.annotations.SerializedName("userId")
     val ownerId: String? = "",
-    val ownerName: String? = null
+    val ownerName: String? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null
 )

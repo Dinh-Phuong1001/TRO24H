@@ -37,6 +37,16 @@ class SearchResultActivity : AppCompatActivity() {
             finish()
         }
 
+        binding.btnOpenMapResult.setOnClickListener {
+            val targetUni = intent.getStringExtra("EXTRA_UNIVERSITY") ?: ""
+            val mapIntent = Intent(this, com.unistay.android.presentation.map.UniversityMapActivity::class.java).apply {
+                if (targetUni.isNotBlank() && !targetUni.startsWith("Tất cả")) {
+                    putExtra("EXTRA_UNIVERSITY_NAME", targetUni)
+                }
+            }
+            startActivity(mapIntent)
+        }
+
         // Live Search khi người dùng nhập Text
         binding.edtKeyword.addTextChangedListener(object : android.text.TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
