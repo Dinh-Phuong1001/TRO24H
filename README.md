@@ -107,7 +107,7 @@ TRO24H/
 │   ├── 05_PhanCongCongViec_TienDo.md# Phân công công việc (RACI) & Tiến độ Thác Nước (Waterfall)
 │   └── 06_DuToanChiPhi_NganSach.md  # Báo cáo dự toán chi phí & ngân sách dự án
 │
-├── BaoCao_DacTaYeuCau_Tro24H_Moi.docx # Báo cáo đặc tả yêu cầu hoàn chỉnh (DOCX)
+├── BaoCao_DacTaYeuCau_Tro24H.doc      # Báo cáo đặc tả yêu cầu hoàn chỉnh
 ├── ThongTin_CoSoDuLieu_Tro24H.doc     # Tài liệu thiết kế CSDL
 └── README.md                        # Giới thiệu & Hướng dẫn dự án
 ```

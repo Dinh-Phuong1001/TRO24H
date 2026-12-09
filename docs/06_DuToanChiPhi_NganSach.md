@@ -46,7 +46,7 @@ Tính cho giai đoạn chạy thử nghiệm & vận hành 6 tháng đầu tiên
 | 1 | **Web API Hosting (.NET 8)** | MonsterASP / Azure | 1 Core CPU, 1GB RAM, SSD, 99.9% Uptime | 150.000 VNĐ | 900.000 VNĐ |
 | 2 | **Cloud MS SQL Server** | MonsterASP Database | 500MB - 1GB Storage, Auto Backup | 120.000 VNĐ | 720.000 VNĐ |
 | 3 | **Cloud Storage (Ảnh phòng trọ)** | Cloudinary / Firebase | 10GB lưu trữ, CDN tối ưu ảnh tải nhanh | 0 VNĐ (Gói Free Tier) | 0 VNĐ |
-| 4 | **Bản đồ số Google Maps API** | Google Cloud Platform | 28.000 lượt load map/tháng (Free Credit $200) | 0 VNĐ (Trong hạn mức) | 0 VNĐ |
+| 4 | **Bản đồ số OpenStreetMap (`osmdroid`)** | OpenStreetMap Foundation | Không giới hạn lượt hiển thị, không cần API Key | 0 VNĐ (Mã nguồn mở 100%) | 0 VNĐ |
 | 5 | **Tên miền riêng (Domain)** | iNET / Mắt Bão | Tên miền quốc tế `.com` hoặc `.vn` (1 năm) | 350.000 VNĐ / năm | 350.000 VNĐ |
 | 6 | **Chứng chỉ bảo mật SSL/TLS** | Let's Encrypt / Cloudflare | Mã hóa HTTPS 256-bit | Miễn phí | 0 VNĐ |
 | **TỔNG** | **Tổng chi phí hạ tầng (6 tháng):** | | | | **1.970.000 VNĐ** |

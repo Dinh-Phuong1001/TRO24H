@@ -9,7 +9,7 @@
 ### 1. Thông Tin Thu Thập
 Khi sử dụng ứng dụng, chúng tôi có thể thu thập các thông tin sau để phục vụ tính năng tìm kiếm và kết nối thuê trọ:
 - **Thông tin tài khoản cơ bản**: Tên hiển thị, số điện thoại, địa chỉ email (khi người dùng đăng ký hoặc đăng bài tìm trọ/cho thuê).
-- **Vị trí địa lý (Location)**: Tọa độ hoặc địa chỉ quận/huyện để hỗ trợ tìm kiếm phòng trọ gần trường Đại học và cung cấp chỉ đường qua Google Maps.
+- **Vị trí địa lý (Location)**: Tọa độ GPS thiết bị hoặc địa chỉ quận/huyện để hiển thị vị trí hiện tại, các trường Đại học và phòng trọ xung quanh trên bản đồ OpenStreetMap.
 - **Hình ảnh bài đăng**: Hình ảnh phòng trọ do chủ nhà tải lên để sinh viên tham khảo.
 
 ### 2. Mục Đích Sử Dụng Thông Tin

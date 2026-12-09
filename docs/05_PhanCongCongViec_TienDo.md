@@ -29,7 +29,7 @@ graph TD
 |:---:|:---|:---|:---|
 | 1 | **Trưởng nhóm (PM)** | Project Manager & Architect | • Lập kế hoạch dự án tổng thể, xác lập Milestone và kiểm soát tiến độ từng giai đoạn.<br>• Phê duyệt tài liệu đặc tả (SRS), tài liệu kiến trúc (SAD) và nghiệm thu chuyển pha.<br>• Quản trị rủi ro và điều phối phân công công việc trên GitHub Issues. |
 | 2 | **Lập trình viên Mobile (Lead)** | Android Native Developer | • Thiết kế khung kiến trúc Clean Architecture + MVVM trên Android Studio.<br>• Lập trình các màn hình chính: Splash, Login, Register, Home, RoomDetail.<br>• Tích hợp thư viện Retrofit, OkHttp, Coil, ViewBinding. |
-| 3 | **Lập trình viên Mobile 2** | Android Feature Developer | • Lập trình tính năng Tìm kiếm thời gian thực & Bộ lọc nâng cao (Filter).<br>• Lập trình giao diện Chat 1-1 (`ChatActivity`, cử chỉ vuốt Ghim / Chặn / Xóa).<br>• Xử lý lưu trữ phiên người dùng với `UserSessionManager` (DataStore) và Google Maps. |
+| 3 | **Lập trình viên Mobile 2** | Android Feature Developer | • Lập trình tính năng Bản đồ tương tác OpenStreetMap (`osmdroid`) định vị thiết bị, tìm kiếm từ khóa tiếng Việt không dấu & Bộ lọc nâng cao.<br>• Lập trình giao diện Chat 1-1 (`ChatActivity`, cử chỉ vuốt Ghim / Chặn / Xóa).<br>• Xử lý lưu trữ phiên người dùng với `UserSessionManager` (DataStore) và `RoomLocationHelper`. |
 | 4 | **Lập trình viên Backend** | Backend & API Developer | • Xây dựng máy chủ ASP.NET Core 8.0 Web API theo mô hình RESTful Service.<br>• Hiện thực các Controller: `AuthController`, `RoomController`, `ChatController`.<br>• Tích hợp tài liệu OpenAPI/Swagger UI, cấu hình CORS và bảo mật xác thực. |
 | 5 | **Kỹ sư Cơ sở dữ liệu & DevOps** | Database Admin & DevOps | • Thiết kế lược đồ CSDL MS SQL Server (6 bảng quan hệ, ràng buộc toàn vẹn khóa ngoại).<br>• Viết script nạp dữ liệu mẫu (Seed Data) và tối ưu chỉ mục (Indexes).<br>• Triển khai Backend và Database lên hạ tầng đám mây MonsterASP Cloud 24/7. |
 | 6 | **Kiểm thử viên (QA/QC)** | Tester & Technical Writer | • Soạn thảo Kế hoạch kiểm thử (Test Plan), thiết kế ma trận Test Cases.<br>• Kiểm thử chức năng API qua Postman/Swagger, kiểm thử hộp đen trên thiết bị thật.<br>• Soạn thảo Tài liệu đặc tả yêu cầu (SRS) và Hồ sơ nghiệm thu dự án. |
@@ -99,7 +99,7 @@ graph TD
     - Thiết lập Clean Architecture: tầng `domain`, `data`, `presentation`, `di`.
     - Lập trình màn hình Xác thực: `SplashActivity`, `LoginActivity`, `RegisterActivity`, quản lý phiên qua `UserSessionManager`.
     - Lập trình Trang chủ & Tìm kiếm: `HomeFragment`, `RoomAdapter`, `FilterBottomSheetDialog` (lọc theo trường UTC, FTU, NEU..., khoảng giá, tiện ích).
-    - Lập trình Chi tiết phòng: `RoomDetailActivity`, thư viện tải ảnh `Coil`, tính năng Bảng dự toán chi phí trọ thông minh, chỉ đường Google Maps.
+    - Lập trình Chi tiết phòng: `RoomDetailActivity`, thư viện tải ảnh `Coil`, tính năng Bảng dự toán chi phí trọ thông minh, bản đồ OpenStreetMap (`osmdroid`).
     - Lập trình Module Chat 1-1: `ChatActivity`, bong bóng tin nhắn đối xứng, cử chỉ vuốt thẻ tin nhắn để **Ghim**, **Chặn**, **Xóa**, tự động đẩy tin nhắn mới nhất lên đầu danh sách.
 * **Sản phẩm bàn giao (Deliverables):**
   - Toàn bộ mã nguồn Backend C# và Mobile Kotlin được đẩy lên kho lưu trữ GitHub.
